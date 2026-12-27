@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-profile-sync",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Sync which DSH plugins are installed, plus whitelisted plugin settings, through a private GitHub repository or a synced folder.",
   "type": "module",
   "main": "./index.js",
@@ -27,7 +27,7 @@
     "settings"
   ],
   "engines": {
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-rc.1 <0.3.0-0 || >=0.2.4-rc.1 <0.3.0-0",
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-rc.1 <0.3.0-0 || >=0.2.4-rc.1 <0.3.0-0 || >=0.4.0-rc.1 <0.5.0-0",
     "node": ">=22"
   },
   "exports": {
@@ -63,7 +63,7 @@
       ]
     },
     "compatibility": {
-      "dsh": ">=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-rc.1 <0.3.0-0 || >=0.2.4-rc.1 <0.3.0-0"
+      "dsh": ">=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-rc.1 <0.3.0-0 || >=0.2.4-rc.1 <0.3.0-0 || >=0.4.0-rc.1 <0.5.0-0"
     }
   }
 }

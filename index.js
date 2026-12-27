@@ -645,12 +645,11 @@ function sameOrigin(request) {
 
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]', '::1'])
 
-/* The host's own gate for anything a browser can reach: it fences the Host
-   header and, when browser login is on, requires the session cookie. Without it
-   a page the user happens to have open can call these routes with that
-   browser's cookies, which is exactly what DSH's /api refuses. Called as a
-   method — it reads this.trustedHosts / this.browserAuth, so a detached copy
-   would reject every caller, the settings page included. */
+/* The host's own gate for anything a browser can reach. DSH 0.2.2-rc.2 moved
+   this fence into the web server: registered routes default to auth: 'required',
+   which authenticates the browser peer and fences the Host header. DSH
+   0.4.0-rc.1 no longer exposes Connection.requestRejection, so on those hosts
+   the loopback fence below applies in addition to the web server's check. */
 function accessDenial(ctx, request) {
   const connection = typeof ctx.get === 'function' ? ctx.get('connection') : ctx.connection
   const gate = connection && connection.requestRejection

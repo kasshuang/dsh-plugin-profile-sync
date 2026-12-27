@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4 — 2026-12-28
+
+- 适配 DSH 0.4.x：`engines.dsh` 与 `dsh.compatibility.dsh` 增加 `>=0.4.0-rc.1 <0.5.0-0` 支持范围。
+- DSH 0.4.0-rc.1 不再暴露 `Connection.requestRejection`：`/plugins/profile-sync/*` 由 Web 服务器默认的 `auth: 'required'` 保护，并继续叠加本插件的 loopback Host 栅栏；旧版 `requestRejection` 回退路径保持可用，同步更新注释说明。
+
 ## 0.2.3 — 2026-11-27
 
 - 补上 DSH 自己的请求门禁：`/plugins/profile-sync/*` 的每个请求先过 `ctx.connection.requestRejection(req)`（Host 栅栏 + 开启浏览器登录时的会话 cookie），被拒时回 401/403，路由逻辑根本不执行。之前只有同源校验，浏览器里随便一个网页都能用你的 cookie 读走同步状态。
