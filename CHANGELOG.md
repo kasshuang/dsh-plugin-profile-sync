@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 — 2026-12-28
+
+- 修复 DSH 0.4 插件详情页提示“插件声明的详细介绍文件无效”的问题：`locale/en.json` 与 `locale/zh.json` 的 `meta.detail` 改为包内 Markdown 路径 `docs/DETAIL.en.md` / `docs/DETAIL.zh.md`，并将原介绍正文迁移到对应语言文件。
+
 ## 0.2.4 — 2026-12-28
 
 - 适配 DSH 0.4.x：`engines.dsh` 与 `dsh.compatibility.dsh` 增加 `>=0.4.0-rc.1 <0.5.0-0` 支持范围。
